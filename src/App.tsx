@@ -16,7 +16,6 @@ import { Toast } from "./components/ui/Toast";
 import { NAV_ITEMS } from "./data/portfolio";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { useScrollProgress } from "./hooks/useScrollProgress";
-import { useTheme } from "./hooks/useTheme";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -30,7 +29,6 @@ function readInitialView(): "home" | "resume" {
 }
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
   const { progress, showScrollTop } = useScrollProgress();
   const [view, setView] = useState<"home" | "resume">(readInitialView);
   const { activeId, setActiveId } = useActiveSection(SECTION_IDS, view === "home");
@@ -100,8 +98,6 @@ export function App() {
       </a>
 
       <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
         activeSection={activeId}
         currentView={view}
         onNavigateView={navigateView}

@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "../../data/portfolio";
-import type { Theme } from "../../hooks/useTheme";
 
 interface NavbarProps {
-  theme: Theme;
-  onToggleTheme: () => void;
   activeSection: string;
   currentView: "home" | "resume";
   onNavigateView: (view: "home" | "resume", sectionId?: string) => void;
 }
 
 export function Navbar({
-  theme,
-  onToggleTheme,
   activeSection,
   currentView,
   onNavigateView,
@@ -80,20 +75,6 @@ export function Navbar({
         </div>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title="Toggle theme"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-transparent text-zinc-600 transition-colors hover:border-zinc-200 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-800 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-
           <button
             type="button"
             onClick={() => {
