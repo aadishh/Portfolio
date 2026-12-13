@@ -172,7 +172,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
               <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">Message sent</h3>
               <p className="max-w-md text-sm text-zinc-600 dark:text-zinc-400">
-                Thanks for reaching out — your note has been delivered directly to Adish on Telegram.
+                Thanks for reaching out — your note has been delivered directly to Adish.
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-3">
                 <button
@@ -200,11 +200,10 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                   onChange={(e) => handleFieldChange("name", e.target.value)}
                   aria-invalid={Boolean(errors.name)}
                   placeholder="Adish Bhat"
-                  className={`h-[46px] w-full rounded-lg border bg-zinc-50/90 px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${
-                    errors.name
+                  className={`h-[46px] w-full rounded-lg border bg-zinc-50/90 px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${errors.name
                       ? "border-rose-500 focus:border-rose-500"
                       : "border-zinc-200 focus:border-indigo-500 dark:border-zinc-800 dark:focus:border-indigo-500"
-                  }`}
+                    }`}
                 />
                 {errors.name ? (
                   <p role="alert" className="mt-1 text-xs text-rose-500 dark:text-rose-400">
@@ -227,11 +226,10 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                   onChange={(e) => handleFieldChange("email", e.target.value)}
                   aria-invalid={Boolean(errors.email)}
                   placeholder="you@email.com"
-                  className={`h-[46px] w-full rounded-lg border bg-zinc-50/90 px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${
-                    errors.email
+                  className={`h-[46px] w-full rounded-lg border bg-zinc-50/90 px-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${errors.email
                       ? "border-rose-500 focus:border-rose-500"
                       : "border-zinc-200 focus:border-indigo-500 dark:border-zinc-800 dark:focus:border-indigo-500"
-                  }`}
+                    }`}
                 />
                 {errors.email ? (
                   <p role="alert" className="mt-1 text-xs text-rose-500 dark:text-rose-400">
@@ -253,11 +251,10 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                   onChange={(e) => handleFieldChange("message", e.target.value)}
                   aria-invalid={Boolean(errors.message)}
                   placeholder="Write your message here..."
-                  className={`min-h-[118px] w-full resize-y rounded-lg border bg-zinc-50/90 px-3.5 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${
-                    errors.message
+                  className={`min-h-[118px] w-full resize-y rounded-lg border bg-zinc-50/90 px-3.5 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${errors.message
                       ? "border-rose-500 focus:border-rose-500"
                       : "border-zinc-200 focus:border-indigo-500 dark:border-zinc-800 dark:focus:border-indigo-500"
-                  }`}
+                    }`}
                 />
                 {errors.message ? (
                   <p role="alert" className="mt-1 text-xs text-rose-500 dark:text-rose-400">

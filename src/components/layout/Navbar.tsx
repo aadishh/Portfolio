@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Bell, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "../../data/portfolio";
 
 interface NavbarProps {
   activeSection: string;
   currentView: "home" | "resume";
   onNavigateView: (view: "home" | "resume", sectionId?: string) => void;
+  onTestToast: () => void;
 }
 
 export function Navbar({
   activeSection,
   currentView,
   onNavigateView,
+  onTestToast,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 

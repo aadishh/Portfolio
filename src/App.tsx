@@ -31,16 +31,16 @@ export function App({ initialView = "home" }: AppProps) {
   const { progress, showScrollTop } = useScrollProgress();
   const [view, setView] = useState<"home" | "resume">(initialView);
   const { activeId, setActiveId } = useActiveSection(SECTION_IDS, view === "home");
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((message: string) => {
-    setToastMessage(message);
+    setToast({ id: Date.now(), message });
     if (toastTimerRef.current) {
       window.clearTimeout(toastTimerRef.current);
     }
     toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage(null);
+      setToast(null);
     }, 2200);
   }, []);
 
@@ -107,6 +107,7 @@ export function App({ initialView = "home" }: AppProps) {
         activeSection={activeId}
         currentView={view}
         onNavigateView={navigateView}
+        onTestToast={() => showToast("Toast notification working!")}
       />
 
       <main id="main">
@@ -131,7 +132,7 @@ export function App({ initialView = "home" }: AppProps) {
       />
 
       <ScrollToTopButton visible={showScrollTop} />
-      <Toast message={toastMessage} />
+      <Toast message={toast?.message ?? null} toastKey={toast?.id} />
     </div>
   );
 }

@@ -106,7 +106,7 @@ export async function POST(request: Request) {
       );
     }
 
-    return Response.json({ ok: true, message: "Message delivered to Telegram." });
+    return Response.json({ ok: true, message: "Message delivered to Adish Thank You." });
   } catch {
     return Response.json(
       { error: "Could not reach Telegram right now. Please try again later." },
