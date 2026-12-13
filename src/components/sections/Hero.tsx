@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { MARQUEE_ROW_1, MARQUEE_ROW_2, PROFILE, type TechItem } from "../../data/portfolio";

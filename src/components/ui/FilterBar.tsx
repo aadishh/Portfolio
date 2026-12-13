@@ -1,3 +1,5 @@
+"use client";
+
 interface FilterOption<T extends string> {
   id: T;
   label: string;

@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowLeft, Download, Printer } from "lucide-react";
 import {
   CERTIFICATIONS,

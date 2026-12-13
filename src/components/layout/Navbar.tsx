@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { NAV_ITEMS, PROFILE } from "../../data/portfolio";
+import { NAV_ITEMS } from "../../data/portfolio";
 
 interface NavbarProps {
   activeSection: string;
@@ -33,14 +35,6 @@ export function Navbar({
     <header className="fixed top-0 right-0 left-0 z-50 border-b border-zinc-200/60 bg-white/80 shadow-sm backdrop-blur-md transition-colors dark:border-zinc-800/60 dark:bg-zinc-950/80 print:hidden">
       <div className="mx-auto flex h-[61px] max-w-5xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-6">
-          <button
-            type="button"
-            onClick={() => handleNavClick("hero")}
-            aria-label={`${PROFILE.name}, back to top`}
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-indigo-500/35 bg-zinc-950 text-[13px] font-bold tracking-tight text-white transition-transform hover:scale-105 hover:border-indigo-500 dark:bg-indigo-950"
-          >
-            {PROFILE.monogram}
-          </button>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
@@ -54,11 +48,10 @@ export function Navbar({
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-indigo-600 dark:text-indigo-400"
-                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                  }`}
+                  className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${isActive
+                    ? "text-indigo-600 dark:text-indigo-400"
+                    : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    }`}
                 >
                   {isActive ? (
                     <motion.span
@@ -125,11 +118,10 @@ export function Navbar({
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-                      }`}
+                      className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
+                        ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                        : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                        }`}
                     >
                       {item.label}
                     </a>
