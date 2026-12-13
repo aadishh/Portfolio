@@ -1,5 +1,7 @@
+"use client";
+
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, Copy, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { PROFILE } from "../../data/portfolio";
 import { GlassCard } from "../ui/GlassCard";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -23,7 +25,9 @@ interface FormErrors {
 export function ContactSection({ onShowToast }: ContactSectionProps) {
   const [values, setValues] = useState<FormValues>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedMailto, setSubmittedMailto] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const copyDetail = async (text: string) => {
     try {
@@ -57,34 +61,65 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
   const handleFieldChange = (field: keyof FormValues, value: string) => {
     const next = { ...values, [field]: value };
     setValues(next);
+    if (submitError) setSubmitError(null);
     if (errors[field]) {
       const updated = validate(next);
       setErrors((prev) => ({ ...prev, [field]: updated[field] }));
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validate(values);
     setErrors(validationErrors);
+    setSubmitError(null);
     if (Object.keys(validationErrors).length > 0) return;
 
-    const name = values.name.trim();
-    const email = values.email.trim();
-    const message = values.message.trim();
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const payload = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      message: values.message.trim(),
+    };
 
-    const mailto = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      `Portfolio note from ${name}`
-    )}&body=${encodeURIComponent(body)}`;
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    setSubmittedMailto(mailto);
+      const result = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        fieldErrors?: FormErrors;
+      };
+
+      if (!response.ok) {
+        if (result.fieldErrors) {
+          setErrors(result.fieldErrors);
+        }
+        setSubmitError(result.error || "Unable to send your message right now. Please try again.");
+        return;
+      }
+
+      setValues({ name: "", email: "", message: "" });
+      setErrors({});
+      setIsSubmitted(true);
+      onShowToast("Message sent!");
+    } catch {
+      setSubmitError("Network error while sending message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setValues({ name: "", email: "", message: "" });
     setErrors({});
-    setSubmittedMailto(null);
+    setSubmitError(null);
+    setIsSubmitted(false);
   };
 
   const quickCopyItems = [
@@ -132,20 +167,14 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
         </div>
 
         <GlassCard elevated className="p-6 sm:p-8">
-          {submittedMailto ? (
+          {isSubmitted ? (
             <div className="flex flex-col items-center gap-3 py-4 text-center">
               <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">Message ready</h3>
+              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">Message sent</h3>
               <p className="max-w-md text-sm text-zinc-600 dark:text-zinc-400">
-                Thanks — this page stores nothing on a server. Open your email app to send it to Adish, or write another note.
+                Thanks for reaching out — your note has been delivered directly to Adish on Telegram.
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-3">
-                <a
-                  href={submittedMailto}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/15 transition-all hover:from-indigo-600 hover:to-indigo-700"
-                >
-                  Open email
-                </a>
                 <button
                   type="button"
                   onClick={handleReset}
@@ -237,12 +266,31 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                 ) : null}
               </div>
 
+              {submitError ? (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400"
+                >
+                  {submitError}
+                </div>
+              ) : null}
+
               <button
                 type="submit"
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-md shadow-indigo-500/15 transition-all hover:from-indigo-600 hover:to-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25"
+                disabled={isSubmitting}
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-md shadow-indigo-500/15 transition-all hover:from-indigo-600 hover:to-indigo-700 hover:shadow-lg hover:shadow-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
-                <Send className="h-4 w-4" aria-hidden="true" />
+                {isSubmitting ? (
+                  <>
+                    Sending...
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
               </button>
             </form>
           )}

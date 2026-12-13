@@ -1,4 +1,7 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AtmosphereBackground } from "./components/layout/AtmosphereBackground";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
@@ -19,18 +22,14 @@ import { useScrollProgress } from "./hooks/useScrollProgress";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-function readInitialView(): "home" | "resume" {
-  const hash = window.location.hash;
-  const path = window.location.pathname;
-  if (hash === "#/resume" || path.endsWith("/resume") || path.endsWith("/resume.html")) {
-    return "resume";
-  }
-  return "home";
+interface AppProps {
+  initialView?: "home" | "resume";
 }
 
-export function App() {
+export function App({ initialView = "home" }: AppProps) {
+  const router = useRouter();
   const { progress, showScrollTop } = useScrollProgress();
-  const [view, setView] = useState<"home" | "resume">(readInitialView);
+  const [view, setView] = useState<"home" | "resume">(initialView);
   const { activeId, setActiveId } = useActiveSection(SECTION_IDS, view === "home");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -46,22 +45,29 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const onHashOrPop = () => {
-      setView(readInitialView());
+    setView(initialView);
+  }, [initialView]);
+
+  useEffect(() => {
+    if (window.location.hash === "#/resume") {
+      setView("resume");
+    }
+    const onHashChange = () => {
+      if (window.location.hash === "#/resume") {
+        setView("resume");
+      } else if (initialView === "home") {
+        setView("home");
+      }
     };
-    window.addEventListener("hashchange", onHashOrPop);
-    window.addEventListener("popstate", onHashOrPop);
-    return () => {
-      window.removeEventListener("hashchange", onHashOrPop);
-      window.removeEventListener("popstate", onHashOrPop);
-    };
-  }, []);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [initialView]);
 
   const navigateView = useCallback(
     (nextView: "home" | "resume", sectionId?: string) => {
       if (nextView === "resume") {
         setView("resume");
-        window.location.hash = "#/resume";
+        router.push("/resume");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -69,7 +75,7 @@ export function App() {
       const targetId = sectionId || "hero";
       if (view !== "home") {
         setView("home");
-        window.location.hash = `#${targetId}`;
+        router.push(`/#${targetId}`);
         requestAnimationFrame(() => {
           setTimeout(() => {
             const el = document.getElementById(targetId);
@@ -82,7 +88,7 @@ export function App() {
         if (el) el.scrollIntoView({ behavior: "smooth" });
       }
     },
-    [setActiveId, view]
+    [router, setActiveId, view]
   );
 
   return (

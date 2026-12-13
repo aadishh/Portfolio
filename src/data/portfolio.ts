@@ -75,18 +75,18 @@ export const PROFILE: ProfileData = {
   name: "Adish Bhat",
   monogram: "AB",
   role: "Software Development Engineer",
-  availability: "SDE · Carnation Infotech · ~3 yrs Full-Stack",
-  bio: "Software Development Engineer with ~3 years of experience building responsive, full-stack web applications with React.js, Next.js, and Node.js. Comfortable owning a feature from UI to API, with a strong learning mindset and enthusiasm for modern AI-assisted workflows.",
+  availability: "SDE · Carnation Infotech · 3+ yrs Full-Stack",
+  bio: "Software Development Engineer with 3+ years of experience building responsive, full-stack web applications with React.js, Next.js, and Node.js. Comfortable owning a feature from UI to API, with a strong learning mindset and enthusiasm for modern AI-assisted workflows.",
   location: "Jammu, J&K, India",
   ownershipNote: "UI → API end-to-end ownership",
   email: "adishbhat234@gmail.com",
   phone: "+91 7889830967",
   github: "https://github.com/aadishh",
   linkedin: "https://linkedin.com/in/adish-bhat23",
-  resumeDocx: "assets/download/Resume.docx",
+  resumeDocx: "/assets/download/Resume.docx",
   resumeDocxFilename: "Adish_Bhat_Resume.docx",
   resumeSummary:
-    "Software Development Engineer with ~3 years of experience building responsive, full-stack web applications with React.js, Next.js, and Node.js. Comfortable owning a feature from UI to API, with a strong learning mindset and genuine enthusiasm for trying new tools and approaches — including using AI coding assistants like Cursor to work faster and write cleaner code.",
+    "Software Development Engineer with 3+ years of experience building responsive, full-stack web applications with React.js, Next.js, and Node.js. Comfortable owning a feature from UI to API, with a strong learning mindset and genuine enthusiasm for trying new tools and approaches — including using AI coding assistants like Cursor to work faster and write cleaner code.",
 };
 
 export const NAV_ITEMS = [
